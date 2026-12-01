@@ -1,848 +1,503 @@
-<!doctype html>
+
+
+<!DOCTYPE html>
+
 <html lang="ja">
+
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080d1a">
-  <title>AI Debate Lab</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
-      color: #eef2ff;
-      background: #080d1a;
-      font-synthesis: none;
-      text-rendering: optimizeLegibility;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      font-weight: 400;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    [hidden] {
-      display: none !important;
-    }
-
-    body {
-      min-width: 320px;
-      min-height: 100vh;
-      margin: 0;
-      background:
-        radial-gradient(ellipse at 50% 0%, rgba(35, 63, 117, 0.22), transparent 48%),
-        #080d1a;
-    }
-
-    button,
-    input {
-      font: inherit;
-    }
-
-    .app-shell {
-      min-height: 100vh;
-    }
-
-    .topbar {
-      height: 72px;
-      padding: 0 max(28px, calc((100% - 1040px) / 2));
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 11px;
-      color: #f3f6ff;
-      font-size: 15px;
-      font-weight: 600;
-      letter-spacing: -0.3px;
-      text-decoration: none;
-    }
-
-    .brand strong {
-      color: #9db8ff;
-      font-weight: 600;
-    }
-
-    .brand-mark {
-      width: 28px;
-      height: 28px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      border: 1px solid rgba(130, 163, 255, 0.35);
-      border-radius: 9px;
-      background: rgba(68, 105, 202, 0.16);
-      transform: rotate(-4deg);
-    }
-
-    .brand-mark span {
-      width: 4px;
-      height: 12px;
-      border-radius: 4px;
-      background: #91adff;
-    }
-
-    .brand-mark span:last-child {
-      height: 8px;
-      background: #56d9dc;
-    }
-
-    .topbar-label {
-      color: #8290a8;
-      font-size: 12px;
-    }
-
-    .content {
-      width: min(100% - 48px, 760px);
-      margin: 0 auto;
-    }
-
-    .hero {
-      padding: 76px 0 39px;
-      text-align: center;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      color: #8da6e8;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 2px;
-    }
-
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #5de0cb;
-      box-shadow: 0 0 12px rgba(93, 224, 203, 0.7);
-    }
-
-    .hero h1 {
-      margin: 19px 0 13px;
-      color: #f1f4fc;
-      font-size: clamp(29px, 5vw, 42px);
-      font-weight: 600;
-      letter-spacing: -1.6px;
-      line-height: 1.4;
-    }
-
-    .hero h1 span {
-      color: #8eacff;
-    }
-
-    .hero-description {
-      margin: 0;
-      color: #9aa6bb;
-      font-size: 14px;
-      line-height: 1.9;
-    }
-
-    .create-card {
-      padding: 25px 27px 19px;
-      border: 1px solid rgba(137, 158, 203, 0.17);
-      border-radius: 15px;
-      background: linear-gradient(135deg, rgba(22, 32, 54, 0.95), rgba(15, 23, 40, 0.96));
-      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.17);
-    }
-
-    .section-heading {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-      margin-bottom: 20px;
-    }
-
-    .heading-icon {
-      width: 38px;
-      height: 38px;
-      display: grid;
-      place-items: center;
-      flex: 0 0 auto;
-      border: 1px solid rgba(140, 169, 255, 0.2);
-      border-radius: 11px;
-      background: rgba(89, 119, 207, 0.13);
-      color: #a7bdff;
-      font-size: 17px;
-    }
-
-    .section-heading h2,
-    .history-heading h2 {
-      margin: 0;
-      color: #edf1fb;
-      font-size: 15px;
-      font-weight: 600;
-    }
-
-    .section-heading p,
-    .history-heading p {
-      margin: 4px 0 0;
-      color: #8793a9;
-      font-size: 12px;
-    }
-
-    .create-form {
-      display: flex;
-      gap: 10px;
-    }
-
-    .create-form input {
-      width: 100%;
-      min-width: 0;
-      height: 48px;
-      padding: 0 15px;
-      border: 1px solid rgba(143, 160, 194, 0.2);
-      border-radius: 9px;
-      outline: none;
-      background: rgba(7, 13, 26, 0.66);
-      color: #edf1fb;
-      font-size: 13px;
-      transition: border-color 160ms ease, box-shadow 160ms ease;
-    }
-
-    .create-form input::placeholder {
-      color: #68758c;
-    }
-
-    .create-form input:focus {
-      border-color: #829fff;
-      box-shadow: 0 0 0 3px rgba(105, 139, 235, 0.14);
-    }
-
-    .create-form button,
-    .back-button {
-      min-height: 48px;
-      padding: 0 17px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      flex: 0 0 auto;
-      border: 0;
-      border-radius: 9px;
-      background: linear-gradient(110deg, #6689ed, #7776e9);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: filter 160ms ease, transform 160ms ease;
-    }
-
-    .create-form button:hover:not(:disabled),
-    .back-button:hover {
-      filter: brightness(1.12);
-      transform: translateY(-1px);
-    }
-
-    .create-form button:focus-visible,
-    .back-button:focus-visible,
-    .debate-open-button:focus-visible {
-      outline: 3px solid rgba(143, 169, 255, 0.8);
-      outline-offset: 3px;
-    }
-
-    .create-form button:disabled {
-      opacity: 0.48;
-      cursor: not-allowed;
-    }
-
-    .create-form button span {
-      font-size: 17px;
-      line-height: 1;
-    }
-
-    .form-note {
-      margin: 11px 0 0;
-      color: #68758c;
-      font-size: 11px;
-    }
-
-    .history {
-      margin-top: 40px;
-    }
-
-    .history-heading {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 15px;
-    }
-
-    .debate-count {
-      padding: 5px 9px;
-      border: 1px solid rgba(137, 158, 203, 0.17);
-      border-radius: 20px;
-      color: #9ba9c1;
-      font-size: 11px;
-    }
-
-    .debate-list {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      border-top: 1px solid rgba(137, 158, 203, 0.13);
-    }
-
-    .debate-item {
-      border-bottom: 1px solid rgba(137, 158, 203, 0.13);
-    }
-
-    .debate-open-button {
-      width: 100%;
-      min-height: 72px;
-      padding: 0;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      border: 0;
-      background: transparent;
-      color: inherit;
-      text-align: left;
-      cursor: pointer;
-    }
-
-    .debate-open-button:hover .debate-theme {
-      color: #a9bdff;
-    }
-
-    .debate-symbol {
-      width: 35px;
-      height: 35px;
-      display: grid;
-      place-items: center;
-      flex: 0 0 auto;
-      border: 1px solid rgba(137, 158, 203, 0.14);
-      border-radius: 10px;
-      background: rgba(26, 38, 63, 0.68);
-      color: #8fa9f3;
-      font-size: 15px;
-    }
-
-    .debate-details {
-      min-width: 0;
-      display: flex;
-      flex: 1;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .debate-theme {
-      overflow: hidden;
-      color: #dce3f2;
-      font-size: 13px;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      transition: color 160ms ease;
-    }
-
-    .debate-date {
-      color: #7d899e;
-      font-size: 11px;
-    }
-
-    .debate-arrow {
-      color: #73819b;
-      font-size: 16px;
-    }
-
-    .empty-state {
-      padding: 24px;
-      border: 1px dashed rgba(137, 158, 203, 0.2);
-      border-radius: 10px;
-      color: #8793a9;
-      font-size: 13px;
-      text-align: center;
-    }
-
-    .detail-view {
-      padding-top: 62px;
-    }
-
-    .detail-heading {
-      margin-bottom: 22px;
-    }
-
-    .detail-eyebrow {
-      margin: 0 0 10px;
-      color: #8da6e8;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 2px;
-    }
-
-    .detail-heading h1 {
-      margin: 0;
-      color: #f1f4fc;
-      font-size: clamp(27px, 5vw, 36px);
-      font-weight: 600;
-      letter-spacing: -1px;
-      line-height: 1.45;
-    }
-
-    .detail-card {
-      padding: 28px;
-      border: 1px solid rgba(137, 158, 203, 0.17);
-      border-radius: 15px;
-      background: linear-gradient(135deg, rgba(22, 32, 54, 0.95), rgba(15, 23, 40, 0.96));
-      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.17);
-    }
-
-    .detail-label {
-      margin: 0 0 10px;
-      color: #8793a9;
-      font-size: 12px;
-    }
-
-    .detail-theme {
-      margin: 0;
-      color: #edf1fb;
-      font-size: clamp(20px, 4vw, 27px);
-      font-weight: 600;
-      line-height: 1.65;
-      overflow-wrap: anywhere;
-    }
-
-    .detail-divider {
-      height: 1px;
-      margin: 25px 0;
-      border: 0;
-      background: rgba(137, 158, 203, 0.15);
-    }
-
-    .detail-date {
-      color: #dce3f2;
-      font-size: 14px;
-    }
-
-    .back-button {
-      margin-top: 22px;
-    }
-
-    .back-button span {
-      font-size: 17px;
-      line-height: 1;
-    }
-
-    .footer {
-      margin-top: 44px;
-      padding: 17px 0 24px;
-      display: flex;
-      justify-content: space-between;
-      border-top: 1px solid rgba(148, 163, 184, 0.1);
-      color: #68758c;
-      font-size: 11px;
-    }
-
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
-
-    @media (max-width: 600px) {
-      .topbar {
-        height: 62px;
-        padding: 0 18px;
-      }
-
-      .topbar-label {
-        display: none;
-      }
-
-      .content {
-        width: calc(100% - 36px);
-      }
-
-      .hero {
-        padding: 57px 0 30px;
-      }
-
-      .hero h1 {
-        letter-spacing: -1px;
-      }
-
-      .hero-description {
-        font-size: 13px;
-      }
-
-      .desktop-break {
-        display: none;
-      }
-
-      .create-card {
-        padding: 21px 17px 17px;
-      }
-
-      .create-form {
-        flex-direction: column;
-      }
-
-      .create-form button {
-        width: 100%;
-      }
-
-      .history {
-        margin-top: 33px;
-      }
-
-      .detail-view {
-        padding-top: 48px;
-      }
-
-      .detail-card {
-        padding: 22px 18px;
-      }
-
-      .footer {
-        margin-top: 35px;
-        gap: 12px;
-        font-size: 10px;
-      }
-    }
-
-    @media (max-width: 360px) {
-      .content {
-        width: calc(100% - 28px);
-      }
-
-      .topbar {
-        padding: 0 14px;
-      }
-
-      .hero h1 {
-        font-size: 28px;
-      }
-
-      .create-card {
-        padding-right: 14px;
-        padding-left: 14px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        scroll-behavior: auto !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
-  </style>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>AI Debate Lab</title>
+
+<style>
+
+:root {
+
+  color-scheme: dark;
+
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  background: #080d1a;
+
+  color: #f4f7ff;
+
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; padding: 20px; }
+
+main { max-width: 850px; margin: auto; }
+
+header { display:flex; justify-content:space-between; align-items:center; margin-bottom:30px; }
+
+.logo { font-weight:800; font-size:20px; letter-spacing:-.5px; }
+
+.tag { color:#60a5fa; font-size:12px; }
+
+h1 { font-size:30px; margin:10px 0; }
+
+.sub { color:#94a3b8; font-size:14px; line-height:1.7; }
+
+.panel {
+
+  background:#111a2d;
+
+  border:1px solid #26344d;
+
+  border-radius:16px;
+
+  padding:20px;
+
+  margin:18px 0;
+
+}
+
+label { display:block; font-size:13px; color:#cbd5e1; margin-bottom:10px; }
+
+textarea {
+
+  width:100%; min-height:100px; resize:vertical;
+
+  background:#080f20; color:white;
+
+  border:1px solid #334155; border-radius:10px;
+
+  padding:14px; font:inherit;
+
+}
+
+button {
+
+  border:0; border-radius:10px; padding:13px 18px;
+
+  font-weight:700; font-size:14px; cursor:pointer;
+
+}
+
+.primary { background:#3b82f6; color:white; width:100%; margin-top:14px; }
+
+.secondary { background:#26344d; color:white; }
+
+button:disabled { opacity:.45; cursor:not-allowed; }
+
+.agents { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+
+.agent { background:#0b1426; border:1px solid #26344d; padding:14px; border-radius:12px; }
+
+.agent strong { display:block; margin-bottom:6px; }
+
+.agent small { color:#94a3b8; }
+
+.section-title { font-size:17px; margin:0 0 14px; }
+
+.result { white-space:pre-wrap; line-height:1.8; color:#dbeafe; font-size:14px; }
+
+.entry { border-top:1px solid #26344d; padding:14px 0; }
+
+.entry button { margin-top:8px; }
+
+.muted { color:#94a3b8; font-size:12px; }
+
+.hidden { display:none; }
+
+.progress { height:7px; background:#26344d; border-radius:10px; overflow:hidden; }
+
+.bar { height:100%; width:0%; background:#3b82f6; transition:width .3s; }
+
+@media(max-width:500px) {
+
+  body { padding:14px; }
+
+  h1 { font-size:25px; }
+
+  .agents { grid-template-columns:1fr 1fr; }
+
+}
+
+</style>
+
 </head>
+
 <body>
-  <main class="app-shell">
-    <header class="topbar">
-      <a class="brand" id="brand-home" href="./" aria-label="AI Debate Lab ホーム">
-        <span class="brand-mark" aria-hidden="true">
-          <span></span>
-          <span></span>
-        </span>
-        <span>AI Debate <strong>Lab</strong></span>
-      </a>
-      <span class="topbar-label">思考を深める、対話を始めよう</span>
-    </header>
 
-    <div class="content">
-      <section id="home-view" aria-labelledby="page-title">
-        <div class="hero">
-          <div class="eyebrow">
-            <span class="status-dot" aria-hidden="true"></span>
-            THINK. DEBATE. DISCOVER.
-          </div>
-          <h1 id="page-title">アイデアを、<span>議論</span>で深めよう。</h1>
-          <p class="hero-description">
-            テーマを入力して、AIとの議論を始めましょう。
-            <br class="desktop-break">
-            多角的な視点から、新しい発見をサポートします。
-          </p>
-        </div>
+<main>
 
-        <section class="create-card" aria-labelledby="create-title">
-          <div class="section-heading">
-            <div class="heading-icon" aria-hidden="true">✦</div>
-            <div>
-              <h2 id="create-title">新しい議論を始める</h2>
-              <p>話し合いたいテーマを入力してください</p>
-            </div>
-          </div>
+<header>
 
-          <form class="create-form" id="debate-form">
-            <label class="sr-only" for="debate-theme">議論のテーマ</label>
-            <input
-              id="debate-theme"
-              name="theme"
-              type="text"
-              placeholder="例：AIが普及した未来の働き方は？"
-              maxlength="120"
-              autocomplete="off"
-              required
-            >
-            <button id="submit-button" type="submit" disabled>
-              新しい議論を作成する
-              <span aria-hidden="true">→</span>
-            </button>
-          </form>
-          <p class="form-note">テーマはあとから変更できます</p>
-        </section>
+  <div class="logo">AI Debate Lab</div>
 
-        <section class="history" aria-labelledby="history-title">
-          <div class="history-heading">
-            <div>
-              <h2 id="history-title">過去の議論</h2>
-              <p>これまでに取り組んだテーマ</p>
-            </div>
-            <span class="debate-count" id="debate-count" aria-live="polite">0 件</span>
-          </div>
+  <div class="tag">MULTI-AI RESEARCH</div>
 
-          <ul class="debate-list" id="debate-list" aria-label="議論履歴"></ul>
-          <p class="empty-state" id="empty-state" hidden>
-            まだ議論はありません。最初のテーマを作成しましょう。
-          </p>
-        </section>
-      </section>
+</header>
 
-      <section class="detail-view" id="detail-view" aria-labelledby="detail-page-title" hidden>
-        <div class="detail-heading">
-          <p class="detail-eyebrow">DEBATE DETAILS</p>
-          <h1 id="detail-page-title">議論の詳細</h1>
-        </div>
+<section id="home">
 
-        <article class="detail-card" aria-labelledby="detail-theme">
-          <p class="detail-label">議論テーマ</p>
-          <h2 class="detail-theme" id="detail-theme"></h2>
+  <h1>新しい議論を開始</h1>
 
-          <hr class="detail-divider">
+  <p class="sub">複数の視点からテーマを分析し、結論を整理する研究ラボ。</p>
 
-          <p class="detail-label">作成日</p>
-          <time class="detail-date" id="detail-date"></time>
-        </article>
+  <div class="panel">
 
-        <button class="back-button" id="back-button" type="button">
-          <span aria-hidden="true">←</span>
-          トップへ戻る
-        </button>
-      </section>
+    <label for="topic">議論したいテーマ</label>
 
-      <p class="sr-only" id="storage-notice" role="status" aria-live="polite"></p>
+    <textarea id="topic" placeholder="例：日本でAI教育を導入すべきか？"></textarea>
 
-      <footer class="footer">
-        <span>AI Debate Lab</span>
-        <span>あなたの思考に、新しい視点を。</span>
-      </footer>
+    <button class="primary" id="start">議論を開始する</button>
+
+  </div>
+
+  <div class="panel">
+
+    <h2 class="section-title">参加するAIエージェント</h2>
+
+    <div class="agents">
+
+      <div class="agent"><strong>💡 提案AI</strong><small>新しい意見と可能性を提示</small></div>
+
+      <div class="agent"><strong>🔎 調査AI</strong><small>根拠と情報を整理</small></div>
+
+      <div class="agent"><strong>⚖️ 批判AI</strong><small>反論と問題点を検討</small></div>
+
+      <div class="agent"><strong>🏁 審査AI</strong><small>全体を評価して結論を整理</small></div>
+
     </div>
-  </main>
 
-  <script>
-    (() => {
-      "use strict";
+  </div>
 
-      const STORAGE_KEY = "ai-debate-lab-debates-v1";
+  <div class="panel">
 
-      const initialDebates = [
-        { id: "sample-1", theme: "AIは人間の創造性を高めるのか", date: "2026-11-28" },
-        { id: "sample-2", theme: "週休3日制を導入すべきか", date: "2026-11-24" },
-        { id: "sample-3", theme: "学校でスマートフォンを使うべきか", date: "2026-11-20" }
-      ];
+    <h2 class="section-title">議論の履歴</h2>
 
-      const homeView = document.getElementById("home-view");
-      const detailView = document.getElementById("detail-view");
-      const form = document.getElementById("debate-form");
-      const input = document.getElementById("debate-theme");
-      const submitButton = document.getElementById("submit-button");
-      const debateList = document.getElementById("debate-list");
-      const debateCount = document.getElementById("debate-count");
-      const emptyState = document.getElementById("empty-state");
-      const detailTheme = document.getElementById("detail-theme");
-      const detailDate = document.getElementById("detail-date");
-      const backButton = document.getElementById("back-button");
-      const brandHome = document.getElementById("brand-home");
-      const storageNotice = document.getElementById("storage-notice");
+    <div id="history"></div>
 
-      let debates = loadDebates();
+  </div>
 
-      function isValidDebate(item) {
-        return item !== null
-          && typeof item === "object"
-          && typeof item.id === "string"
-          && typeof item.theme === "string"
-          && item.theme.trim().length > 0
-          && typeof item.date === "string";
-      }
+</section>
 
-      function loadDebates() {
-        try {
-          const saved = localStorage.getItem(STORAGE_KEY);
+<section id="debate" class="hidden">
 
-          if (saved === null) {
-            return initialDebates.map((item) => ({ ...item }));
-          }
+  <button class="secondary" id="back">← 戻る</button>
 
-          const parsed = JSON.parse(saved);
-          if (!Array.isArray(parsed)) {
-            return initialDebates.map((item) => ({ ...item }));
-          }
+  <h1 id="debateTitle"></h1>
 
-          return parsed.filter(isValidDebate);
-        } catch (error) {
-          storageNotice.textContent =
-            "履歴を読み込めませんでした。このブラウザーでは保存機能を利用できない場合があります。";
-          return initialDebates.map((item) => ({ ...item }));
-        }
-      }
+  <p class="muted">議論の進行状況</p>
 
-      function saveDebates() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(debates));
-          storageNotice.textContent = "議論を追加し、履歴を保存しました。";
-        } catch (error) {
-          storageNotice.textContent =
-            "議論は追加されましたが、ブラウザーに履歴を保存できませんでした。";
-        }
-      }
+  <div class="progress"><div class="bar" id="bar"></div></div>
 
-      function formatDate(dateString) {
-        const date = new Date(`${dateString}T00:00:00`);
-        if (Number.isNaN(date.getTime())) {
-          return dateString;
-        }
+  <p class="muted" id="status">準備中</p>
 
-        return new Intl.DateTimeFormat("ja-JP", {
-          year: "numeric",
-          month: "2-digit",
-          day: "2-digit"
-        }).format(date);
-      }
+  <div class="panel">
 
-      function renderDebates() {
-        debateList.replaceChildren();
-        debateCount.textContent = `${debates.length} 件`;
-        emptyState.hidden = debates.length !== 0;
-        debateList.hidden = debates.length === 0;
+    <h2 class="section-title">議論の記録</h2>
 
-        for (const debate of debates) {
-          const item = document.createElement("li");
-          item.className = "debate-item";
+    <div id="messages"></div>
 
-          const openButton = document.createElement("button");
-          openButton.className = "debate-open-button";
-          openButton.type = "button";
-          openButton.dataset.debateId = debate.id;
-          openButton.setAttribute("aria-label", `議論の詳細を開く：${debate.theme}`);
+  </div>
 
-          const symbol = document.createElement("span");
-          symbol.className = "debate-symbol";
-          symbol.setAttribute("aria-hidden", "true");
-          symbol.textContent = "↗";
+  <div class="panel">
 
-          const details = document.createElement("span");
-          details.className = "debate-details";
+    <h2 class="section-title">最終レポート</h2>
 
-          const theme = document.createElement("span");
-          theme.className = "debate-theme";
-          theme.textContent = debate.theme;
+    <div id="report" class="result">議論が完了すると、ここにレポートが表示されます。</div>
 
-          const date = document.createElement("time");
-          date.className = "debate-date";
-          date.dateTime = debate.date;
-          date.textContent = formatDate(debate.date);
+  </div>
 
-          const arrow = document.createElement("span");
-          arrow.className = "debate-arrow";
-          arrow.setAttribute("aria-hidden", "true");
-          arrow.textContent = "→";
+</section>
 
-          details.append(theme, date);
-          openButton.append(symbol, details, arrow);
-          item.append(openButton);
-          debateList.append(item);
-        }
-      }
+</main>
 
-      function openDebate(debateId) {
-        const debate = debates.find((item) => item.id === debateId);
-        if (!debate) return;
+<script>
 
-        detailTheme.textContent = debate.theme;
-        detailDate.dateTime = debate.date;
-        detailDate.textContent = formatDate(debate.date);
+const KEY = "aiDebateLab_v2";
 
-        homeView.hidden = true;
-        detailView.hidden = false;
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        backButton.focus();
-      }
+let debates = load();
 
-      function showHome() {
-        detailView.hidden = true;
-        homeView.hidden = false;
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        document.getElementById("history-title").setAttribute("tabindex", "-1");
-        document.getElementById("history-title").focus({ preventScroll: true });
-      }
+let currentId = null;
 
-      input.addEventListener("input", () => {
-        submitButton.disabled = input.value.trim().length === 0;
-      });
+function load() {
 
-      form.addEventListener("submit", (event) => {
-        event.preventDefault();
+  try {
 
-        const theme = input.value.trim();
-        if (!theme) {
-          input.focus();
-          return;
-        }
+    const value = JSON.parse(localStorage.getItem(KEY));
 
-        const today = new Date();
-        const localDate = [
-          today.getFullYear(),
-          String(today.getMonth() + 1).padStart(2, "0"),
-          String(today.getDate()).padStart(2, "0")
-        ].join("-");
+    return Array.isArray(value) ? value : [];
 
-        debates.unshift({
-          id: `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`,
-          theme,
-          date: localDate
-        });
+  } catch {
 
-        saveDebates();
-        renderDebates();
+    return [];
 
-        input.value = "";
-        submitButton.disabled = true;
-        input.focus();
-      });
+  }
 
-      debateList.addEventListener("click", (event) => {
-        const button = event.target.closest("[data-debate-id]");
-        if (!button || !debateList.contains(button)) return;
-        openDebate(button.dataset.debateId);
-      });
+}
 
-      backButton.addEventListener("click", showHome);
+function save() {
 
-      brandHome.addEventListener("click", (event) => {
-        event.preventDefault();
-        showHome();
-      });
+  localStorage.setItem(KEY, JSON.stringify(debates));
 
-      renderDebates();
-    })();
-  </script>
+}
+
+function makeId() {
+
+  return Date.now().toString(36) + Math.random().toString(36).slice(2);
+
+}
+
+function renderHistory() {
+
+  const area = document.getElementById("history");
+
+  area.innerHTML = "";
+
+  if (!debates.length) {
+
+    area.textContent = "まだ議論はありません。";
+
+    return;
+
+  }
+
+  [...debates].reverse().forEach(item => {
+
+    const div = document.createElement("div");
+
+    div.className = "entry";
+
+    const title = document.createElement("strong");
+
+    title.textContent = item.topic;
+
+    const date = document.createElement("p");
+
+    date.className = "muted";
+
+    date.textContent = item.date;
+
+    const open = document.createElement("button");
+
+    open.className = "secondary";
+
+    open.textContent = "議論を見る";
+
+    open.onclick = () => openDebate(item.id);
+
+    div.append(title, date, open);
+
+    area.appendChild(div);
+
+  });
+
+}
+
+function showPage(page) {
+
+  document.getElementById("home").classList.toggle("hidden", page !== "home");
+
+  document.getElementById("debate").classList.toggle("hidden", page !== "debate");
+
+}
+
+function openDebate(id) {
+
+  const item = debates.find(d => d.id === id);
+
+  if (!item) return;
+
+  currentId = id;
+
+  document.getElementById("debateTitle").textContent = item.topic;
+
+  document.getElementById("messages").replaceChildren();
+
+  item.messages.forEach(m => addMessage(m.name, m.text));
+
+  document.getElementById("report").textContent = item.report || "議論はまだ完了していません。";
+
+  document.getElementById("bar").style.width = item.report ? "100%" : "0%";
+
+  document.getElementById("status").textContent = item.report ? "議論完了" : "未完了";
+
+  showPage("debate");
+
+}
+
+function addMessage(name, text) {
+
+  const area = document.getElementById("messages");
+
+  const div = document.createElement("div");
+
+  div.className = "entry";
+
+  const title = document.createElement("strong");
+
+  title.textContent = name;
+
+  const body = document.createElement("p");
+
+  body.className = "result";
+
+  body.textContent = text;
+
+  div.append(title, body);
+
+  area.appendChild(div);
+
+}
+
+function createDemoDebate(item) {
+
+  const topic = item.topic;
+
+  const messages = [
+
+    {
+
+      name:"💡 提案AI",
+
+      text:`テーマ「${topic}」について、まずは実現できる可能性と期待されるメリットを整理する必要があります。`
+
+    },
+
+    {
+
+      name:"🔎 調査AI",
+
+      text:"判断するには、信頼できる統計、専門家の見解、実際の事例を確認することが重要です。現段階では具体的な根拠資料は取得していません。"
+
+    },
+
+    {
+
+      name:"⚖️ 批判AI",
+
+      text:"メリットだけで判断するのは危険です。費用、実現可能性、予想外の問題、反対意見も検討する必要があります。"
+
+    },
+
+    {
+
+      name:"🏁 審査AI",
+
+      text:"現時点では情報が不足しています。賛成・反対の両面を調べ、根拠を確認してから結論を出すべきです。"
+
+    }
+
+  ];
+
+  item.messages = messages;
+
+  item.report = "【暫定レポート】\n\nテーマ："+topic+
+
+    "\n\n【提案】可能性とメリットを整理する。\n\n【調査】信頼できる資料の確認が必要。\n\n【批判】費用やリスクも検討する。\n\n【審査】現段階では断定できない。追加調査が必要。\n\n※これは画面・進行機能のテスト用サンプルであり、実際のAIによる調査・議論結果ではありません。";
+
+  save();
+
+}
+
+document.getElementById("start").onclick = () => {
+
+  const topic = document.getElementById("topic").value.trim();
+
+  if (!topic) {
+
+    alert("テーマを入力してください。");
+
+    return;
+
+  }
+
+  const item = {
+
+    id: makeId(),
+
+    topic,
+
+    date: new Date().toLocaleString("ja-JP"),
+
+    messages: [],
+
+    report: ""
+
+  };
+
+  debates.push(item);
+
+  currentId = item.id;
+
+  save();
+
+  document.getElementById("debateTitle").textContent = topic;
+
+  document.getElementById("messages").replaceChildren();
+
+  document.getElementById("report").textContent = "議論を準備しています...";
+
+  document.getElementById("status").textContent = "進行中";
+
+  showPage("debate");
+
+  const steps = [
+
+    "提案AIの処理中...",
+
+    "調査AIの処理中...",
+
+    "批判AIの処理中...",
+
+    "審査AIの処理中...",
+
+    "レポートを作成中..."
+
+  ];
+
+  let step = 0;
+
+  const bar = document.getElementById("bar");
+
+  function next() {
+
+    if (step < steps.length) {
+
+      document.getElementById("status").textContent = steps[step];
+
+      bar.style.width = ((step + 1) / steps.length * 100) + "%";
+
+      step++;
+
+      setTimeout(next, 450);
+
+    } else {
+
+      createDemoDebate(item);
+
+      openDebate(item.id);
+
+      renderHistory();
+
+    }
+
+  }
+
+  next();
+
+};
+
+document.getElementById("back").onclick = () => {
+
+  showPage("home");
+
+  renderHistory();
+
+};
+
+renderHistory();
+
+</script>
+
 </body>
+
 </html>
