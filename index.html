@@ -1,503 +1,461 @@
 
-
 <!DOCTYPE html>
-
 <html lang="ja">
-
 <head>
-
 <meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<title>AI Debate Lab</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1020">
+<title>DEBATE LAB - Thinking Trainer</title>
 <style>
-
 :root {
-
   color-scheme: dark;
-
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-
-  background: #080d1a;
-
-  color: #f4f7ff;
-
+  background: #0b1020;
+  color: #edf2ff;
 }
-
 * { box-sizing: border-box; }
-
-body { margin: 0; padding: 20px; }
-
-main { max-width: 850px; margin: auto; }
-
-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:30px; }
-
-.logo { font-weight:800; font-size:20px; letter-spacing:-.5px; }
-
-.tag { color:#60a5fa; font-size:12px; }
-
-h1 { font-size:30px; margin:10px 0; }
-
-.sub { color:#94a3b8; font-size:14px; line-height:1.7; }
-
+body {
+  margin: 0;
+  padding: 22px 14px 50px;
+  background: radial-gradient(ellipse at top, #182747 0, #0b1020 55%);
+  min-height: 100vh;
+}
+main { max-width: 820px; margin: auto; }
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 8px 0 30px;
+}
+.brand { font-weight: 900; letter-spacing: .08em; }
+.tag { font-size: 11px; color: #8bb8ff; letter-spacing: .12em; }
+h1 { font-size: clamp(26px, 6vw, 38px); margin: 8px 0 10px; }
+h2 { font-size: 18px; margin: 0 0 14px; }
+h3 { font-size: 15px; margin: 0 0 8px; }
+.lead { color: #aab8d0; line-height: 1.8; font-size: 14px; }
 .panel {
-
-  background:#111a2d;
-
-  border:1px solid #26344d;
-
-  border-radius:16px;
-
-  padding:20px;
-
-  margin:18px 0;
-
+  background: #121d33;
+  border: 1px solid #293b5b;
+  border-radius: 18px;
+  padding: 20px;
+  margin: 18px 0;
 }
-
-label { display:block; font-size:13px; color:#cbd5e1; margin-bottom:10px; }
-
-textarea {
-
-  width:100%; min-height:100px; resize:vertical;
-
-  background:#080f20; color:white;
-
-  border:1px solid #334155; border-radius:10px;
-
-  padding:14px; font:inherit;
-
+label { display: block; color: #c6d3e8; font-size: 13px; margin: 14px 0 7px; }
+input, textarea, select {
+  width: 100%;
+  background: #0a1427;
+  color: #f4f7ff;
+  border: 1px solid #344969;
+  border-radius: 11px;
+  padding: 13px;
+  font: inherit;
 }
-
+textarea { min-height: 95px; resize: vertical; line-height: 1.6; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 button {
-
-  border:0; border-radius:10px; padding:13px 18px;
-
-  font-weight:700; font-size:14px; cursor:pointer;
-
+  border: 0;
+  border-radius: 11px;
+  padding: 12px 16px;
+  font-weight: 750;
+  font-size: 14px;
+  cursor: pointer;
 }
-
-.primary { background:#3b82f6; color:white; width:100%; margin-top:14px; }
-
-.secondary { background:#26344d; color:white; }
-
-button:disabled { opacity:.45; cursor:not-allowed; }
-
-.agents { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
-
-.agent { background:#0b1426; border:1px solid #26344d; padding:14px; border-radius:12px; }
-
-.agent strong { display:block; margin-bottom:6px; }
-
-.agent small { color:#94a3b8; }
-
-.section-title { font-size:17px; margin:0 0 14px; }
-
-.result { white-space:pre-wrap; line-height:1.8; color:#dbeafe; font-size:14px; }
-
-.entry { border-top:1px solid #26344d; padding:14px 0; }
-
-.entry button { margin-top:8px; }
-
-.muted { color:#94a3b8; font-size:12px; }
-
-.hidden { display:none; }
-
-.progress { height:7px; background:#26344d; border-radius:10px; overflow:hidden; }
-
-.bar { height:100%; width:0%; background:#3b82f6; transition:width .3s; }
-
-@media(max-width:500px) {
-
-  body { padding:14px; }
-
-  h1 { font-size:25px; }
-
-  .agents { grid-template-columns:1fr 1fr; }
-
+.primary { background: #4f8df7; color: white; width: 100%; margin-top: 16px; }
+.secondary { background: #293b59; color: #edf2ff; }
+.danger { background: #512d3b; color: #ffe8ed; }
+.notice { font-size: 12px; color: #9eb0ca; line-height: 1.7; }
+.stage {
+  border: 1px solid #2b3c5a;
+  background: #0d182c;
+  border-radius: 14px;
+  padding: 15px;
+  margin: 12px 0;
 }
-
+.stagehead { display: flex; align-items: center; gap: 9px; margin-bottom: 6px; }
+.num {
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: #244879;
+  color: #b9d7ff;
+  font-weight: 800;
+  font-size: 12px;
+}
+.stage p { font-size: 12px; color: #9fb0ca; margin: 0 0 8px; line-height: 1.6; }
+.pill {
+  display: inline-block;
+  font-size: 11px;
+  color: #b9d7ff;
+  background: #1b3151;
+  border-radius: 30px;
+  padding: 5px 9px;
+  margin: 3px;
+}
+.hidden { display: none !important; }
+.report { white-space: pre-wrap; line-height: 1.8; font-size: 14px; color: #dce8fb; }
+.history-item { border-top: 1px solid #2a3b59; padding: 13px 0; }
+.history-title { font-weight: 700; }
+.history-date { font-size: 11px; color: #91a3bf; margin: 5px 0 9px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.actions button { flex: 1; }
+@media(max-width:520px) {
+  body { padding: 15px 12px 35px; }
+  .panel { padding: 16px; }
+  .row { grid-template-columns: 1fr; }
+}
 </style>
-
 </head>
-
 <body>
-
 <main>
-
 <header>
-
-  <div class="logo">AI Debate Lab</div>
-
-  <div class="tag">MULTI-AI RESEARCH</div>
-
+  <div class="brand">DEBATE LAB</div>
+  <div class="tag">THINKING TRAINER</div>
 </header>
 
 <section id="home">
-
-  <h1>新しい議論を開始</h1>
-
-  <p class="sub">複数の視点からテーマを分析し、結論を整理する研究ラボ。</p>
-
-  <div class="panel">
-
-    <label for="topic">議論したいテーマ</label>
-
-    <textarea id="topic" placeholder="例：日本でAI教育を導入すべきか？"></textarea>
-
-    <button class="primary" id="start">議論を開始する</button>
-
-  </div>
+  <h1>考えを深める、<br>議論トレーニング。</h1>
+  <p class="lead">
+    自分の意見を整理し、反対意見も考えながら、
+    説得力のある結論を組み立てよう。
+  </p>
 
   <div class="panel">
+    <h2>トレーニングを始める</h2>
+    <label for="topic">議論するテーマ</label>
+    <input id="topic" maxlength="120" placeholder="例：学校に制服は必要か？">
 
-    <h2 class="section-title">参加するAIエージェント</h2>
-
-    <div class="agents">
-
-      <div class="agent"><strong>💡 提案AI</strong><small>新しい意見と可能性を提示</small></div>
-
-      <div class="agent"><strong>🔎 調査AI</strong><small>根拠と情報を整理</small></div>
-
-      <div class="agent"><strong>⚖️ 批判AI</strong><small>反論と問題点を検討</small></div>
-
-      <div class="agent"><strong>🏁 審査AI</strong><small>全体を評価して結論を整理</small></div>
-
+    <div class="row">
+      <div>
+        <label for="stance">自分の立場</label>
+        <select id="stance">
+          <option value="未決定">まだ決めていない</option>
+          <option value="賛成">賛成</option>
+          <option value="反対">反対</option>
+        </select>
+      </div>
+      <div>
+        <label for="level">難易度</label>
+        <select id="level">
+          <option value="基本">基本</option>
+          <option value="チャレンジ">チャレンジ</option>
+        </select>
+      </div>
     </div>
 
+    <button class="primary" id="start">トレーニング開始</button>
+    <p class="notice">
+      これはAIが自動で答えを作るサービスではありません。
+      自分で考えて入力する議論力トレーニングツールです。
+      入力内容はこの端末のブラウザー内に保存されます。
+    </p>
   </div>
 
   <div class="panel">
+    <h2>考えるための4つの視点</h2>
+    <span class="pill">主張</span>
+    <span class="pill">根拠</span>
+    <span class="pill">反対意見</span>
+    <span class="pill">再検討</span>
+    <p class="notice">
+      相手の立場も想像することで、
+      自分の意見の強い部分・弱い部分が見えてきます。
+    </p>
+  </div>
 
-    <h2 class="section-title">議論の履歴</h2>
-
+  <div class="panel">
+    <h2>トレーニング履歴</h2>
     <div id="history"></div>
-
   </div>
-
 </section>
 
-<section id="debate" class="hidden">
-
-  <button class="secondary" id="back">← 戻る</button>
-
-  <h1 id="debateTitle"></h1>
-
-  <p class="muted">議論の進行状況</p>
-
-  <div class="progress"><div class="bar" id="bar"></div></div>
-
-  <p class="muted" id="status">準備中</p>
+<section id="work" class="hidden">
+  <button class="secondary" id="back">← ホームに戻る</button>
+  <h1 id="workTitle"></h1>
+  <p class="lead" id="workMeta"></p>
 
   <div class="panel">
+    <div class="stage">
+      <div class="stagehead"><span class="num">1</span><h3>主張</h3></div>
+      <p>あなたの意見を一文で表してみよう。</p>
+      <textarea id="claim" placeholder="私は〜だと考えます。"></textarea>
+    </div>
 
-    <h2 class="section-title">議論の記録</h2>
+    <div class="stage">
+      <div class="stagehead"><span class="num">2</span><h3>理由・根拠</h3></div>
+      <p>なぜそう考える？具体例や事実があると説得力が増すよ。</p>
+      <textarea id="reason" placeholder="理由は〜だからです。例えば…"></textarea>
+    </div>
 
-    <div id="messages"></div>
+    <div class="stage">
+      <div class="stagehead"><span class="num">3</span><h3>反対意見・弱点</h3></div>
+      <p>反対する人は何と言いそう？自分の意見の弱いところも考えよう。</p>
+      <textarea id="counter" placeholder="反対する人は〜と考えるかもしれません。"></textarea>
+    </div>
 
+    <div class="stage">
+      <div class="stagehead"><span class="num">4</span><h3>反対意見への返答・見直し</h3></div>
+      <p>反対意見にどう答える？必要なら最初の意見を修正しよう。</p>
+      <textarea id="response" placeholder="それに対して私は〜と考えます。"></textarea>
+    </div>
+
+    <div class="stage">
+      <div class="stagehead"><span class="num">5</span><h3>最終結論</h3></div>
+      <p>考え直した後の結論をまとめよう。</p>
+      <textarea id="conclusion" placeholder="最終的に私は〜と考えます。"></textarea>
+    </div>
+
+    <button class="primary" id="finish">振り返りレポートを作成</button>
   </div>
 
-  <div class="panel">
-
-    <h2 class="section-title">最終レポート</h2>
-
-    <div id="report" class="result">議論が完了すると、ここにレポートが表示されます。</div>
-
+  <div class="panel hidden" id="reportPanel">
+    <h2>振り返りレポート</h2>
+    <div id="report" class="report"></div>
+    <div class="actions">
+      <button class="secondary" id="copy">レポートをコピー</button>
+      <button class="secondary" id="download">テキスト保存</button>
+    </div>
   </div>
-
 </section>
-
 </main>
 
 <script>
+"use strict";
 
-const KEY = "aiDebateLab_v2";
+const KEY = "debateLab_training_v1";
+const fields = ["claim", "reason", "counter", "response", "conclusion"];
 
-let debates = load();
+let records = readRecords();
+let current = null;
+let lastReport = "";
 
-let currentId = null;
-
-function load() {
-
+function readRecords() {
   try {
-
-    const value = JSON.parse(localStorage.getItem(KEY));
-
+    const value = JSON.parse(localStorage.getItem(KEY) || "[]");
     return Array.isArray(value) ? value : [];
-
-  } catch {
-
+  } catch (error) {
     return [];
-
   }
-
 }
 
-function save() {
-
-  localStorage.setItem(KEY, JSON.stringify(debates));
-
+function saveRecords() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(records));
+  } catch (error) {
+    alert("履歴を保存できませんでした。ブラウザーの保存容量を確認してください。");
+  }
 }
 
-function makeId() {
+function clean(value) {
+  return String(value || "").trim();
+}
 
-  return Date.now().toString(36) + Math.random().toString(36).slice(2);
-
+function show(section) {
+  document.getElementById("home").classList.toggle("hidden", section !== "home");
+  document.getElementById("work").classList.toggle("hidden", section !== "work");
 }
 
 function renderHistory() {
-
   const area = document.getElementById("history");
+  area.replaceChildren();
 
-  area.innerHTML = "";
-
-  if (!debates.length) {
-
-    area.textContent = "まだ議論はありません。";
-
+  if (!records.length) {
+    area.textContent = "まだ履歴はありません。";
     return;
-
   }
 
-  [...debates].reverse().forEach(item => {
+  [...records].reverse().forEach(record => {
+    const wrap = document.createElement("div");
+    wrap.className = "history-item";
 
-    const div = document.createElement("div");
+    const title = document.createElement("div");
+    title.className = "history-title";
+    title.textContent = record.topic;
 
-    div.className = "entry";
-
-    const title = document.createElement("strong");
-
-    title.textContent = item.topic;
-
-    const date = document.createElement("p");
-
-    date.className = "muted";
-
-    date.textContent = item.date;
+    const date = document.createElement("div");
+    date.className = "history-date";
+    date.textContent = record.date;
 
     const open = document.createElement("button");
-
     open.className = "secondary";
+    open.textContent = "記録を見る";
+    open.onclick = () => openRecord(record.id);
 
-    open.textContent = "議論を見る";
+    const remove = document.createElement("button");
+    remove.className = "danger";
+    remove.textContent = "削除";
+    remove.style.marginLeft = "7px";
+    remove.onclick = () => {
+      if (confirm("この履歴を削除しますか？")) {
+        records = records.filter(item => item.id !== record.id);
+        saveRecords();
+        renderHistory();
+      }
+    };
 
-    open.onclick = () => openDebate(item.id);
+    wrap.append(title, date, open, remove);
+    area.append(wrap);
+  });
+}
 
-    div.append(title, date, open);
+function getAnswers() {
+  return Object.fromEntries(
+    fields.map(id => [id, clean(document.getElementById(id).value)])
+  );
+}
 
-    area.appendChild(div);
+function fillAnswers(answers) {
+  fields.forEach(id => {
+    document.getElementById(id).value = answers?.[id] || "";
+  });
+}
 
+function makeReport(record) {
+  const names = {
+    claim: "【1. 主張】",
+    reason: "【2. 理由・根拠】",
+    counter: "【3. 反対意見・弱点】",
+    response: "【4. 返答・見直し】",
+    conclusion: "【5. 最終結論】"
+  };
+
+  let output =
+    `DEBATE LAB｜議論トレーニング記録\n` +
+    `テーマ：${record.topic}\n` +
+    `立場：${record.stance}\n` +
+    `難易度：${record.level}\n` +
+    `日時：${record.date}\n\n`;
+
+  fields.forEach(id => {
+    output += `${names[id]}\n${record.answers[id] || "（未入力）"}\n\n`;
   });
 
+  const filled = fields.filter(id => record.answers[id]).length;
+
+  output += `【振り返り】\n5つの項目のうち${filled}項目に入力しました。\n`;
+
+  if (!record.answers.reason) {
+    output += "・理由や具体例を補うと、主張がより伝わりやすくなります。\n";
+  }
+  if (!record.answers.counter) {
+    output += "・反対する人の考えも想像してみましょう。\n";
+  }
+  if (!record.answers.response) {
+    output += "・反対意見への返答を考えると、意見をさらに深められます。\n";
+  }
+  if (!record.answers.conclusion) {
+    output += "・最後に、考え直した後の結論をまとめましょう。\n";
+  }
+  if (filled === 5) {
+    output += "・5つの項目すべてに取り組めました。根拠が事実に基づいているか、もう一度確認してみましょう。\n";
+  }
+
+  output += "\n※このレポートは入力内容を整理したもので、事実確認やAIによる採点を行ったものではありません。";
+  return output;
 }
 
-function showPage(page) {
+function openRecord(id) {
+  current = records.find(record => record.id === id);
+  if (!current) return;
 
-  document.getElementById("home").classList.toggle("hidden", page !== "home");
+  document.getElementById("workTitle").textContent = current.topic;
+  document.getElementById("workMeta").textContent =
+    `立場：${current.stance} ／ 難易度：${current.level}`;
 
-  document.getElementById("debate").classList.toggle("hidden", page !== "debate");
-
+  fillAnswers(current.answers);
+  show("work");
+  showReport(current);
 }
 
-function openDebate(id) {
-
-  const item = debates.find(d => d.id === id);
-
-  if (!item) return;
-
-  currentId = id;
-
-  document.getElementById("debateTitle").textContent = item.topic;
-
-  document.getElementById("messages").replaceChildren();
-
-  item.messages.forEach(m => addMessage(m.name, m.text));
-
-  document.getElementById("report").textContent = item.report || "議論はまだ完了していません。";
-
-  document.getElementById("bar").style.width = item.report ? "100%" : "0%";
-
-  document.getElementById("status").textContent = item.report ? "議論完了" : "未完了";
-
-  showPage("debate");
-
-}
-
-function addMessage(name, text) {
-
-  const area = document.getElementById("messages");
-
-  const div = document.createElement("div");
-
-  div.className = "entry";
-
-  const title = document.createElement("strong");
-
-  title.textContent = name;
-
-  const body = document.createElement("p");
-
-  body.className = "result";
-
-  body.textContent = text;
-
-  div.append(title, body);
-
-  area.appendChild(div);
-
-}
-
-function createDemoDebate(item) {
-
-  const topic = item.topic;
-
-  const messages = [
-
-    {
-
-      name:"💡 提案AI",
-
-      text:`テーマ「${topic}」について、まずは実現できる可能性と期待されるメリットを整理する必要があります。`
-
-    },
-
-    {
-
-      name:"🔎 調査AI",
-
-      text:"判断するには、信頼できる統計、専門家の見解、実際の事例を確認することが重要です。現段階では具体的な根拠資料は取得していません。"
-
-    },
-
-    {
-
-      name:"⚖️ 批判AI",
-
-      text:"メリットだけで判断するのは危険です。費用、実現可能性、予想外の問題、反対意見も検討する必要があります。"
-
-    },
-
-    {
-
-      name:"🏁 審査AI",
-
-      text:"現時点では情報が不足しています。賛成・反対の両面を調べ、根拠を確認してから結論を出すべきです。"
-
-    }
-
-  ];
-
-  item.messages = messages;
-
-  item.report = "【暫定レポート】\n\nテーマ："+topic+
-
-    "\n\n【提案】可能性とメリットを整理する。\n\n【調査】信頼できる資料の確認が必要。\n\n【批判】費用やリスクも検討する。\n\n【審査】現段階では断定できない。追加調査が必要。\n\n※これは画面・進行機能のテスト用サンプルであり、実際のAIによる調査・議論結果ではありません。";
-
-  save();
-
+function showReport(record) {
+  lastReport = makeReport(record);
+  document.getElementById("report").textContent = lastReport;
+  document.getElementById("reportPanel").classList.remove("hidden");
 }
 
 document.getElementById("start").onclick = () => {
-
-  const topic = document.getElementById("topic").value.trim();
+  const topic = clean(document.getElementById("topic").value);
 
   if (!topic) {
-
     alert("テーマを入力してください。");
-
     return;
-
   }
 
-  const item = {
-
-    id: makeId(),
-
+  current = {
+    id: Date.now().toString(36) + Math.random().toString(36).slice(2),
     topic,
-
+    stance: document.getElementById("stance").value,
+    level: document.getElementById("level").value,
     date: new Date().toLocaleString("ja-JP"),
-
-    messages: [],
-
-    report: ""
-
+    answers: {}
   };
 
-  debates.push(item);
+  document.getElementById("workTitle").textContent = topic;
+  document.getElementById("workMeta").textContent =
+    `立場：${current.stance} ／ 難易度：${current.level}`;
 
-  currentId = item.id;
+  fillAnswers({});
+  document.getElementById("reportPanel").classList.add("hidden");
+  show("work");
+};
 
-  save();
+document.getElementById("finish").onclick = () => {
+  if (!current) return;
 
-  document.getElementById("debateTitle").textContent = topic;
+  current.answers = getAnswers();
 
-  document.getElementById("messages").replaceChildren();
-
-  document.getElementById("report").textContent = "議論を準備しています...";
-
-  document.getElementById("status").textContent = "進行中";
-
-  showPage("debate");
-
-  const steps = [
-
-    "提案AIの処理中...",
-
-    "調査AIの処理中...",
-
-    "批判AIの処理中...",
-
-    "審査AIの処理中...",
-
-    "レポートを作成中..."
-
-  ];
-
-  let step = 0;
-
-  const bar = document.getElementById("bar");
-
-  function next() {
-
-    if (step < steps.length) {
-
-      document.getElementById("status").textContent = steps[step];
-
-      bar.style.width = ((step + 1) / steps.length * 100) + "%";
-
-      step++;
-
-      setTimeout(next, 450);
-
-    } else {
-
-      createDemoDebate(item);
-
-      openDebate(item.id);
-
-      renderHistory();
-
-    }
-
+  const index = records.findIndex(record => record.id === current.id);
+  if (index >= 0) {
+    records[index] = current;
+  } else {
+    records.push(current);
   }
 
-  next();
-
+  saveRecords();
+  showReport(current);
+  renderHistory();
 };
 
 document.getElementById("back").onclick = () => {
-
-  showPage("home");
-
+  show("home");
   renderHistory();
+};
 
+document.getElementById("copy").onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(lastReport);
+    alert("レポートをコピーしました。");
+  } catch (error) {
+    const temporary = document.createElement("textarea");
+    temporary.value = lastReport;
+    document.body.append(temporary);
+    temporary.select();
+
+    try {
+      document.execCommand("copy");
+      alert("レポートをコピーしました。");
+    } catch (copyError) {
+      alert("コピーできませんでした。");
+    }
+
+    temporary.remove();
+  }
+};
+
+document.getElementById("download").onclick = () => {
+  const blob = new Blob([lastReport], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "debate-lab-report.txt";
+  link.click();
+
+  URL.revokeObjectURL(url);
 };
 
 renderHistory();
-
 </script>
-
 </body>
-
 </html>
